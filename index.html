@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stavan Prasad · Java Backend Developer</title>
+  <meta name="description" content="Stavan Prasad: Java backend developer building Spring Boot services, REST APIs and data pipelines with close attention to detail." />
+  <meta name="theme-color" content="#07080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2307080c'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='30' font-weight='700' fill='%23ff8a3d'>SP</text></svg>" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__term">
+      <span class="loader__line">$ ./gradlew bootRun</span>
+      <span class="loader__line loader__line--2">Starting StavanPortfolioApplication...</span>
+      <span class="loader__line loader__line--3"><b>Started</b> in 0.42s ✔</span>
+    </div>
+    <div class="loader__bar"><span></span></div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-magnetic>&lt;SP<span>/</span>&gt;</a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#about"><span>01.</span>About</a>
+      <a href="#skills"><span>02.</span>Stack</a>
+      <a href="#experience"><span>03.</span>Experience</a>
+      <a href="#projects"><span>04.</span>Projects</a>
+      <a href="#contact"><span>05.</span>Contact</a>
+      <a href="assets/Stavan_Prasad_Resume.pdf" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Toggle menu"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__left">
+        <p class="eyebrow reveal"><span class="pulse"></span> Open to software developer roles</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="word">Hi, I'm</span></span>
+          <span class="line"><span class="word gradient-text glitch" data-text="Stavan Prasad.">Stavan Prasad.</span></span>
+          <span class="line"><span class="word muted">I build <span class="typed" id="typed"></span><span class="caret">|</span></span></span>
+        </h1>
+        <p class="hero__sub reveal">
+          Java backend developer at <b>eProcurement Technologies</b>, building
+          <b>Spring Boot microservices</b> and REST APIs for an enterprise e-procurement platform.
+          I sweat the details (edge cases, units, nulls) so production doesn't have to.
+        </p>
+        <div class="hero__cta reveal">
+          <a href="#projects" class="btn btn--primary" data-magnetic>View my work <span class="arrow">→</span></a>
+          <a href="#contact" class="btn btn--ghost" data-magnetic>Let's talk</a>
+        </div>
+        <div class="hero__socials reveal">
+          <a href="https://github.com/Stavan67" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic>
+            <svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/stavan-prasad-690024236" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic>
+            <svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__right reveal">
+        <div class="ide tilt" data-tilt>
+          <div class="ide__bar">
+            <i></i><i></i><i></i>
+            <span class="ide__tab">Developer.java</span>
+          </div>
+          <pre class="ide__code"><code id="code"></code></pre>
+          <div class="ide__status">
+            <span>● main</span><span>Java 17</span><span>UTF-8</span><span id="ln">Ln 1, Col 1</span>
+          </div>
+        </div>
+        <div class="float-chip chip-1">@RestController</div>
+        <div class="float-chip chip-2">@Transactional</div>
+        <div class="float-chip chip-3">JPA · PostgreSQL</div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Java</span><span>✦</span><span>Spring Boot</span><span>✦</span><span>Microservices</span><span>✦</span><span>Spring Security</span><span>✦</span><span>Hibernate / JPA</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>MySQL</span><span>✦</span><span>REST APIs</span><span>✦</span><span>JUnit</span><span>✦</span><span>Testcontainers</span><span>✦</span><span>Docker</span><span>✦</span><span>Maven</span><span>✦</span><span>Git</span><span>✦</span>
+        <span>Java</span><span>✦</span><span>Spring Boot</span><span>✦</span><span>Microservices</span><span>✦</span><span>Spring Security</span><span>✦</span><span>Hibernate / JPA</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>MySQL</span><span>✦</span><span>REST APIs</span><span>✦</span><span>JUnit</span><span>✦</span><span>Testcontainers</span><span>✦</span><span>Docker</span><span>✦</span><span>Maven</span><span>✦</span><span>Git</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <h2 class="section__title reveal"><span>01.</span> About me</h2>
+      <div class="about">
+        <div class="about__text">
+          <p class="reveal">
+            I'm a <b>Java backend developer</b> who likes the part of software most people never see:
+            the services, schedulers, queries and security layers that keep an app correct under real load.
+          </p>
+          <p class="reveal">
+            Since March 2026 I've been a Java Developer at <b>eProcurement Technologies</b>, delivering modules for
+            <b>ProcureTiger</b>, an enterprise e-procurement platform: Purchase Requisition &amp; Purchase Order
+            workflows, Contract Management and Japanese Auction. Outside work I've built <b>ORBIT</b>, an
+            8-stage pipeline that screens <b>30,000+ space objects</b> for collision risk, and a QR-based café
+            ordering platform that runs in production on Railway.
+          </p>
+          <p class="reveal">
+            I hold a <b>B.Tech in Information Technology</b> from Indus University (GPA <b>9.70/10</b>) and have a
+            published research paper on privacy-preserving federated learning.
+          </p>
+          <p class="reveal">
+            My strongest trait is <b>attention to detail</b>. I'm the developer who notices that an API returns km/s
+            while the schema stores m/s, or that a floating-point value underflowed. I learn something new every day, and
+            I'm happy to pick up whatever stack the team needs. Backend Java is my base, not a ceiling.
+          </p>
+          <div class="stats">
+            <div class="stat reveal"><span class="stat__num" data-count="9">0</span><span class="stat__plus">+</span><p>months as a<br/>Java developer</p></div>
+            <div class="stat reveal"><span class="stat__num" data-count="4">0</span><span class="stat__plus">+</span><p>enterprise modules<br/>delivered</p></div>
+            <div class="stat reveal"><span class="stat__num" data-count="30">0</span><span class="stat__plus">k+</span><p>objects screened<br/>by ORBIT</p></div>
+            <div class="stat reveal"><span class="stat__num" data-count="9.70" data-decimals="2">0</span><span class="stat__plus"></span><p>B.Tech GPA<br/>out of 10</p></div>
+          </div>
+        </div>
+
+        <div class="traits">
+          <div class="trait reveal tilt" data-tilt>
+            <div class="trait__icon">🔍</div>
+            <h3>Attention to detail</h3>
+            <p>Units, edge cases, null paths, off-by-ones. I check them before they become incidents.</p>
+          </div>
+          <div class="trait reveal tilt" data-tilt>
+            <div class="trait__icon">📈</div>
+            <h3>Growing daily</h3>
+            <p>I learn every day, through docs, source code and building real things end to end.</p>
+          </div>
+          <div class="trait reveal tilt" data-tilt>
+            <div class="trait__icon">🧩</div>
+            <h3>Adapts to the stack</h3>
+            <p>Strong in Java and Spring, quick to pick up whatever tools, languages or infra the team runs on.</p>
+          </div>
+          <div class="trait reveal tilt" data-tilt>
+            <div class="trait__icon">🛡️</div>
+            <h3>Builds it properly</h3>
+            <p>Layered architecture, DTOs, validation, security and docs, so the next developer can read it easily.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <h2 class="section__title reveal"><span>02.</span> Tech stack</h2>
+      <p class="section__lead reveal">What I use to build backends. Hover a card.</p>
+      <div class="skills">
+        <div class="skill-card reveal" data-glow>
+          <h3><span class="dot dot--orange"></span>Languages &amp; core</h3>
+          <ul>
+            <li>Java (proficient) <i style="--w:92%"></i></li>
+            <li>OOP · Collections · Multithreading <i style="--w:86%"></i></li>
+            <li>Data Structures &amp; Algorithms <i style="--w:80%"></i></li>
+            <li>SQL · Python <i style="--w:76%"></i></li>
+          </ul>
+        </div>
+        <div class="skill-card reveal" data-glow>
+          <h3><span class="dot dot--green"></span>Frameworks &amp; architecture</h3>
+          <ul>
+            <li>Spring Boot <i style="--w:90%"></i></li>
+            <li>Spring Data JPA / Hibernate <i style="--w:86%"></i></li>
+            <li>Spring Security · JWT <i style="--w:80%"></i></li>
+            <li>Microservices · REST · MVC <i style="--w:84%"></i></li>
+          </ul>
+        </div>
+        <div class="skill-card reveal" data-glow>
+          <h3><span class="dot dot--blue"></span>Data &amp; testing</h3>
+          <ul>
+            <li>PostgreSQL <i style="--w:84%"></i></li>
+            <li>MySQL <i style="--w:82%"></i></li>
+            <li>JUnit · Spring Boot Test <i style="--w:78%"></i></li>
+            <li>Testcontainers · Postman <i style="--w:76%"></i></li>
+          </ul>
+        </div>
+        <div class="skill-card reveal" data-glow>
+          <h3><span class="dot dot--purple"></span>Tools &amp; workflow</h3>
+          <ul>
+            <li>Git / GitHub · Maven · IntelliJ <i style="--w:88%"></i></li>
+            <li>Docker · Railway <i style="--w:72%"></i></li>
+            <li>Agile / Scrum · SRS-driven dev <i style="--w:80%"></i></li>
+            <li>AI tools: Claude · Copilot · ChatGPT <i style="--w:85%"></i></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <h2 class="section__title reveal"><span>03.</span> Experience</h2>
+      <div class="timeline">
+        <div class="timeline__line"><span id="tlFill"></span></div>
+
+        <article class="tl-item reveal">
+          <div class="tl-item__dot"></div>
+          <div class="tl-item__card" data-glow>
+            <div class="tl-item__head">
+              <h3>Java Developer <span class="at">@ eProcurement Technologies Ltd</span></h3>
+              <span class="tl-item__date">Mar 2026 · Present</span>
+            </div>
+            <p class="tl-item__loc">Ahmedabad, Gujarat · Full-time</p>
+            <ul>
+              <li>Develop backend features for <b>ProcureTiger</b>, an enterprise e-procurement platform, using <b>Java, Spring Boot microservices</b> and <b>RESTful APIs</b>.</li>
+              <li>Work across the <b>Auction, Tender, Purchase Requisition, Purchase Order</b> and <b>Contract</b> modules, building from client requirements and SRS documents.</li>
+              <li>Delivered <b>Purchase Requisition &amp; Purchase Order</b> workflows, <b>Contract Management</b> and <b>Japanese Auction</b>.</li>
+              <li>Track down and fix bugs across multiple modules of a large production codebase.</li>
+            </ul>
+            <div class="tags"><span>Java</span><span>Spring Boot</span><span>Microservices</span><span>REST APIs</span><span>SQL</span><span>Agile</span></div>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-item__dot"></div>
+          <div class="tl-item__card" data-glow>
+            <div class="tl-item__head">
+              <h3>AI Intern <span class="at">@ Teksun Inc</span></h3>
+              <span class="tl-item__date">Jun 2024 · Jul 2024</span>
+            </div>
+            <p class="tl-item__loc">Ahmedabad, Gujarat · Internship</p>
+            <ul>
+              <li>Hands-on training in <b>machine learning and deep learning</b> fundamentals; trained and evaluated models on varied datasets.</li>
+              <li>Studied the <b>YOLO</b> architecture and implemented object detection models in structured assignments.</li>
+            </ul>
+            <div class="tags"><span>Python</span><span>ML / DL</span><span>YOLO</span><span>Computer Vision</span></div>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-item__dot"></div>
+          <div class="tl-item__card" data-glow>
+            <div class="tl-item__head">
+              <h3>Java Developer Intern <span class="at">@ iWant Technologies Pvt. Ltd.</span></h3>
+              <span class="tl-item__date">Jun 2023 · Jul 2023</span>
+            </div>
+            <p class="tl-item__loc">Ahmedabad, Gujarat · Internship</p>
+            <ul>
+              <li>Built foundational Java applications applying <b>OOP</b> principles: inheritance, polymorphism and encapsulation.</li>
+              <li>Worked with <b>REST API</b> calls and tested them in <b>Postman</b>, gaining practical client-server exposure.</li>
+            </ul>
+            <div class="tags"><span>Java</span><span>OOP</span><span>REST</span><span>Postman</span></div>
+          </div>
+        </article>
+
+        <article class="tl-item tl-item--edu reveal">
+          <div class="tl-item__dot"></div>
+          <div class="tl-item__card" data-glow>
+            <div class="tl-item__head">
+              <h3>B.Tech, Information Technology <span class="at">@ Indus University</span></h3>
+              <span class="tl-item__date">2021 · 2025</span>
+            </div>
+            <p class="tl-item__loc">Ahmedabad, Gujarat · GPA <b>9.70 / 10</b></p>
+            <ul>
+              <li>Coursework: Data Structures &amp; Algorithms, Core Java, Advanced Java, Database Management Systems.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="achievements">
+        <div class="achv reveal" data-glow>
+          <span class="achv__badge">📄 Publication · Feb 2026</span>
+          <h4>Enhancing Data Privacy and Efficiency in Distributed Systems: A Federated Learning Approach</h4>
+          <p class="achv__venue">IJRASET (International Journal for Research in Applied Science &amp; Engineering Technology)</p>
+          <p>Proposed <b>EPPFL</b>, a privacy-preserving federated learning framework with a multilayer defense mechanism. It achieved high attack-detection accuracy and sharply reduced adversarial success rates with zero false positives across computer vision and healthcare domains.</p>
+        </div>
+        <div class="achv reveal" data-glow>
+          <span class="achv__badge">🎓 Certification · Oct 2022</span>
+          <h4>Python Programming</h4>
+          <p class="achv__venue">Udemy</p>
+          <p>Covered data structures, algorithms, file handling and full-stack application development in Python.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <h2 class="section__title reveal"><span>04.</span> Things I've built</h2>
+
+      <!-- Featured: ORBIT -->
+      <article class="featured reveal">
+        <div class="featured__visual">
+          <div class="orbit-viz" id="orbitViz">
+            <div class="planet"></div>
+            <div class="ring r1"><span class="sat s-primary"></span></div>
+            <div class="ring r2"><span class="sat"></span></div>
+            <div class="ring r3"><span class="sat s-debris"></span></div>
+            <div class="ring r4"><span class="sat"></span></div>
+            <div class="alert-ping"></div>
+          </div>
+          <div class="pipeline">
+            <span>Ingest</span><span>Filter</span><span>Scan</span><span>Refine</span><span>Pc</span><span>Classify</span><span>Fallback</span><span>Dedup</span><span>API</span>
+          </div>
+        </div>
+        <div class="featured__body">
+          <p class="kicker">Featured project</p>
+          <h3>ORBIT · Satellite Conjunction Analysis</h3>
+          <p>
+            A self-hosted <b>space collision risk</b> engine. It pulls the full public TLE catalogue (~30,000 objects) from
+            Space-Track daily, filters it down to ~16k plausible threats, propagates every orbit 7 days forward with
+            <b>SGP4 via Orekit</b>, refines the time of closest approach to sub-second accuracy, then computes collision
+            probability using the industry-standard <b>Foster 2D model</b>.
+          </p>
+          <ul class="bullets">
+            <li>8-stage pipeline: ingest → filter → coarse scan → TCA refinement → Pc → risk classification → CDM fallback → dedup → REST API</li>
+            <li>Two-criteria risk engine (probability <i>and</i> geometry), so risk isn't under-reported when TLE uncertainty is high</li>
+            <li>Scheduled jobs, JWT-secured endpoints, PostgreSQL persistence and careful unit handling (km/s → m/s, Pc underflow clamping)</li>
+            <li>Secured REST API feeding a <b>React dashboard</b> of risk-classified events with miss distance, time to closest approach and detection source</li>
+          </ul>
+          <div class="tags"><span>Java 17</span><span>Spring Boot 4</span><span>Spring Security</span><span>JWT</span><span>Orekit</span><span>PostgreSQL</span><span>React</span><span>Gradle</span></div>
+          <a class="link" href="https://github.com/Stavan67/Orbit" target="_blank" rel="noopener">View source <span class="arrow">↗</span></a>
+        </div>
+      </article>
+
+      <!-- Featured: WiseGuys -->
+      <article class="featured featured--rev reveal">
+        <div class="featured__visual">
+          <div class="phone">
+            <div class="phone__notch"></div>
+            <div class="phone__screen">
+              <div class="qr"></div>
+              <p class="phone__label">Table 07 · Scan to order</p>
+              <div class="order-row"><span>Truffle Parmesan Fries</span><b>×1</b></div>
+              <div class="order-row"><span>Lotus Biscoff Shake</span><b>×2</b></div>
+              <div class="order-row"><span>Signature Lasagna</span><b>×1</b></div>
+              <div class="order-status"><span class="pulse"></span> Order sent to kitchen</div>
+            </div>
+          </div>
+        </div>
+        <div class="featured__body">
+          <p class="kicker">Featured project</p>
+          <h3>WiseGuys · Café Ordering Platform</h3>
+          <p>
+            A full-stack <b>QR-code table ordering</b> system for a café. Customers scan a table QR, browse a live menu
+            with add-ons and place orders. Staff manage everything from a secured admin dashboard.
+          </p>
+          <ul class="bullets">
+            <li><b>Server-side validation and price calculation</b>, so the client can never set its own prices</li>
+            <li>Table-session lifecycle with automatic cleanup, so sessions expire safely and can't be reused</li>
+            <li>Secured admin panel for menu, categories, add-ons, daily availability, tables and order status, with paged order history via JPA Specifications</li>
+            <li>Containerised with Docker and <b>deployed live on Railway</b> with PostgreSQL</li>
+          </ul>
+          <div class="tags"><span>Spring Boot</span><span>Spring Security</span><span>JPA</span><span>PostgreSQL</span><span>HTML/JS</span><span>ZXing</span><span>Docker</span><span>Railway</span></div>
+          <a class="link" href="https://github.com/Stavan67/WiseGuys" target="_blank" rel="noopener">View source <span class="arrow">↗</span></a>
+        </div>
+      </article>
+
+      <!-- Grid -->
+      <h3 class="sub-title reveal">Other noteworthy projects</h3>
+      <div class="grid">
+        <a class="card reveal tilt" data-tilt data-glow href="https://github.com/Stavan67/Smart_Attendance_System" target="_blank" rel="noopener">
+          <div class="card__top"><span class="folder">📁</span><span class="ext">↗</span></div>
+          <h4>Smart Attendance System</h4>
+          <p>Real-time <b>face recognition</b> attendance using the LBPH algorithm, with a <b>50-frame prediction buffer</b> and confidence thresholding to eliminate false positives. New users are added incrementally without full retraining, and Haar Cascade detection keeps the UI responsive.</p>
+          <div class="tags"><span>Java</span><span>JavaFX</span><span>OpenCV / JavaCV</span><span>MySQL</span></div>
+        </a>
+        <a class="card reveal tilt" data-tilt data-glow href="https://github.com/Stavan67/Quiz-Application-Using-Advanced-Java-Concept" target="_blank" rel="noopener">
+          <div class="card__top"><span class="folder">📁</span><span class="ext">↗</span></div>
+          <h4>Quiz Application (Advanced Java)</h4>
+          <p>Web quiz platform built on <b>Servlets &amp; JSP</b> with registration, login, timed quizzes and score persistence.</p>
+          <div class="tags"><span>Servlets</span><span>JSP</span><span>JDBC</span><span>JavaScript</span></div>
+        </a>
+        <a class="card reveal tilt" data-tilt data-glow href="https://github.com/Stavan67/Quiz-Website" target="_blank" rel="noopener">
+          <div class="card__top"><span class="folder">📁</span><span class="ext">↗</span></div>
+          <h4>Quiz Website</h4>
+          <p>A lightweight quiz site with a PHP backend and vanilla HTML/CSS/JS frontend.</p>
+          <div class="tags"><span>PHP</span><span>HTML</span><span>CSS</span><span>JS</span></div>
+        </a>
+        <a class="card reveal tilt" data-tilt data-glow href="https://github.com/Stavan67/Brick-Breaker-Game" target="_blank" rel="noopener">
+          <div class="card__top"><span class="folder">📁</span><span class="ext">↗</span></div>
+          <h4>Brick Breaker Game</h4>
+          <p>Classic arcade brick breaker written in Python, with collision handling and a game loop.</p>
+          <div class="tags"><span>Python</span><span>Game loop</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <p class="kicker reveal">05. What's next?</p>
+      <h2 class="contact__title reveal">Let's build something <span class="gradient-text">reliable</span>.</h2>
+      <p class="contact__text reveal">
+        I'm looking for a software developer role where I can bring solid Java backend skills, learn new technologies
+        fast, and adapt to whatever stack the team uses. My inbox is always open.
+      </p>
+      <p class="contact__mail reveal"><a href="mailto:stavanchristian86014@gmail.com">stavanchristian86014@gmail.com</a> · Ahmedabad, India</p>
+      <div class="contact__cta reveal">
+        <a href="mailto:stavanchristian86014@gmail.com" class="btn btn--primary btn--lg" data-magnetic>Say hello 👋</a>
+        <a href="assets/Stavan_Prasad_Resume.pdf" target="_blank" rel="noopener" class="btn btn--ghost btn--lg" data-magnetic>Download résumé</a>
+        <a href="https://www.linkedin.com/in/stavan-prasad-690024236" target="_blank" rel="noopener" class="btn btn--ghost btn--lg" data-magnetic>Connect on LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Designed &amp; built by <b>Stavan Prasad</b> · <span id="year"></span></p>
+    <p class="footer__mono">System.out.println("Thanks for scrolling!");</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
