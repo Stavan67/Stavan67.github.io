@@ -9,7 +9,7 @@
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231d1b18'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f5f2ec'>S</text></svg>" />
 </head>
@@ -68,7 +68,7 @@
     </section>
 
     <!-- ============ WORK ============ -->
-    <section class="section wrap" id="work">
+    <section class="section band band--tint" id="work"><div class="wrap">
       <header class="sec-head reveal">
         <p class="label">Selected work</p>
         <h2>Two projects that show how I build backends.</h2>
@@ -76,6 +76,19 @@
 
       <!-- ORBIT -->
       <article class="case">
+        <header class="case__head reveal">
+          <div>
+            <p class="case__num">Project 01 · Personal project</p>
+            <h3>Satellite Conjunction Analysis</h3>
+          </div>
+          <div>
+            <p class="case__lede">
+              Warns small satellite operators when another object is on course to hit their satellite, days before it
+              happens, using only public tracking data instead of expensive commercial services.
+            </p>
+            <a class="arrow-link" href="https://github.com/Stavan67/Orbit" target="_blank" rel="noopener">Read the code on GitHub <span>→</span></a>
+          </div>
+        </header>
         <div class="viz viz--space reveal" id="orbitViz">
           <canvas id="orbitCanvas" aria-label="Animation: two objects in orbit approach each other, the system raises the risk to critical, and they collide." role="img"></canvas>
           <div class="hud" aria-hidden="true">
@@ -90,15 +103,6 @@
         </div>
 
         <div class="case__body">
-          <div class="case__intro reveal">
-            <p class="case__num">01 · Personal project</p>
-            <h3>Satellite Conjunction Analysis</h3>
-            <p class="case__lede">
-              Warns small satellite operators when another object is on course to hit their satellite, days before it
-              happens, using only public tracking data instead of expensive commercial services.
-            </p>
-            <a class="arrow-link" href="https://github.com/Stavan67/Orbit" target="_blank" rel="noopener">Read the code on GitHub <span>→</span></a>
-          </div>
           <div class="case__detail reveal">
             <p class="label">What I built</p>
             <ul class="ticks">
@@ -114,6 +118,19 @@
 
       <!-- CAFE -->
       <article class="case">
+        <header class="case__head reveal">
+          <div>
+            <p class="case__num">Project 02 · Live on Railway</p>
+            <h3>Café QR Ordering System</h3>
+          </div>
+          <div>
+            <p class="case__lede">
+              Customers order straight from their table by scanning a QR code, and the counter receives the order
+              the moment it's placed. No waiting for a server, no paper slips.
+            </p>
+            <a class="arrow-link" href="https://github.com/Stavan67/WiseGuys" target="_blank" rel="noopener">Read the code on GitHub <span>→</span></a>
+          </div>
+        </header>
         <div class="viz viz--cafe reveal" id="cafeViz">
           <svg id="cafe" class="cafe" viewBox="0 0 640 326" role="img" aria-label="Animation: a customer at a café table scans a QR code, picks items on their phone and places an order, which appears on the staff's screen at the counter. The staff accepts it and the customer sees it is being prepared.">
             <!-- room -->
@@ -164,7 +181,7 @@
             <g fill="#1d1b18"><rect x="188" y="206" width="2.5" height="2.5"/><rect x="192" y="210" width="2.5" height="2.5"/><rect x="188" y="212" width="2.5" height="2.5"/><rect x="194" y="214" width="2.5" height="2.5"/><rect x="186" y="198" width="2.5" height="2.5"/></g>
             <text x="188" y="221.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="4" fill="#1d1b18">TABLE 4</text>
             <!-- scan beam -->
-            <path id="beam" d="M146 195 L178 197 L178 222 L146 204 Z" fill="#c4501b"/>
+            <path id="beam" d="M146 195 L178 197 L178 222 L146 204 Z" fill="#2a4fa0"/>
             <!-- forearm + phone -->
             <g id="forearm">
               <line x1="112" y1="224" x2="132" y2="200" stroke="#476178" stroke-width="12" stroke-linecap="round"/>
@@ -198,7 +215,7 @@
             <!-- bell -->
             <path d="M600 222 C600 206 624 206 624 222 Z" fill="#c9a75a"/>
             <circle cx="612" cy="204" r="2.5" fill="#c9a75a"/>
-            <g id="bellRing" stroke="#c4501b" stroke-width="2" stroke-linecap="round" fill="none">
+            <g id="bellRing" stroke="#2a4fa0" stroke-width="2" stroke-linecap="round" fill="none">
               <path d="M594 202 l-6 -5"/><path d="M630 202 l6 -5"/><path d="M612 194 v-7"/>
             </g>
             <!-- POS screen -->
@@ -208,8 +225,8 @@
             <text id="posIdle" x="484" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#8a9098">No new orders</text>
             <g id="posNew">
               <rect x="455" y="159" width="58" height="40" rx="3" fill="#fff"/>
-              <rect x="455" y="159" width="58" height="6" rx="2" fill="#c4501b"/>
-              <text x="459" y="176" font-family="IBM Plex Mono, monospace" font-size="6.5" font-weight="600" fill="#c4501b">NEW ORDER</text>
+              <rect x="455" y="159" width="58" height="6" rx="2" fill="#2a4fa0"/>
+              <text x="459" y="176" font-family="IBM Plex Mono, monospace" font-size="6.5" font-weight="600" fill="#2a4fa0">NEW ORDER</text>
               <text x="459" y="186" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1d1b18">Table 4 · 3 items</text>
               <text x="459" y="194" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#77706a">₹ 640</text>
             </g>
@@ -250,10 +267,10 @@
             </g>
 
             <!-- order route + moving pieces -->
-            <path id="route" d="M200 136 C 290 30, 420 50, 482 168" fill="none" stroke="#c4501b" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <path id="route" d="M200 136 C 290 30, 420 50, 482 168" fill="none" stroke="#2a4fa0" stroke-width="1.5" stroke-dasharray="4 5"/>
             <g id="ticket" style="opacity:0">
               <rect x="-15" y="-11" width="30" height="22" rx="3" fill="#fff" stroke="#1d1b18" stroke-width="1.5"/>
-              <rect x="-15" y="-11" width="30" height="5" rx="2" fill="#c4501b"/>
+              <rect x="-15" y="-11" width="30" height="5" rx="2" fill="#2a4fa0"/>
               <line x1="-9" y1="0" x2="9" y2="0" stroke="#9a938a" stroke-width="1.5"/>
               <line x1="-9" y1="5" x2="4" y2="5" stroke="#9a938a" stroke-width="1.5"/>
             </g>
@@ -268,15 +285,6 @@
         </div>
 
         <div class="case__body">
-          <div class="case__intro reveal">
-            <p class="case__num">02 · Live on Railway</p>
-            <h3>Café QR Ordering System</h3>
-            <p class="case__lede">
-              Customers order straight from their table by scanning a QR code, and the counter receives the order
-              the moment it's placed. No waiting for a server, no paper slips.
-            </p>
-            <a class="arrow-link" href="https://github.com/Stavan67/WiseGuys" target="_blank" rel="noopener">Read the code on GitHub <span>→</span></a>
-          </div>
           <div class="case__detail reveal">
             <p class="label">What I built</p>
             <ul class="ticks">
@@ -294,10 +302,10 @@
         <p>There's more on my GitHub, including a face-recognition attendance app (JavaFX + OpenCV) and Servlet / JSP projects.</p>
         <a href="https://github.com/Stavan67?tab=repositories" target="_blank" rel="noopener" class="btn btn--line">See all projects on GitHub ↗</a>
       </div>
-    </section>
+    </div></section>
 
     <!-- ============ EXPERIENCE ============ -->
-    <section class="section wrap" id="experience">
+    <section class="section band" id="experience"><div class="wrap">
       <header class="sec-head reveal">
         <p class="label">Experience</p>
         <h2>Where I've worked.</h2>
@@ -346,10 +354,10 @@
           </div>
         </div>
       </div>
-    </section>
+    </div></section>
 
     <!-- ============ ABOUT ============ -->
-    <section class="section wrap about" id="about">
+    <section class="section band band--tint about" id="about"><div class="wrap">
       <header class="sec-head reveal">
         <p class="label">About</p>
         <h2>How I work.</h2>
@@ -384,10 +392,10 @@
           </dl>
         </div>
       </div>
-    </section>
+    </div></section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="contact wrap" id="contact">
+    <section class="contact band band--dark" id="contact"><div class="wrap">
       <p class="label reveal">Contact</p>
       <h2 class="reveal">Looking for a Java developer?<br/><em>Let's talk.</em></h2>
       <p class="contact__text reveal">I'm open to software developer roles where I can bring backend Java skills and keep learning. I usually reply within a day.</p>
@@ -397,13 +405,13 @@
         <a href="https://github.com/Stavan67" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="assets/Stavan_Prasad_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
       </div>
-    </section>
+    </div></section>
   </main>
 
-  <footer class="footer wrap">
+  <footer class="footer band--dark"><div class="wrap footer__inner">
     <p>© <span id="year"></span> Stavan Prasad</p>
     <a href="#top">Back to top ↑</a>
-  </footer>
+  </div></footer>
 
   <script src="script.js"></script>
 </body>

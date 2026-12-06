@@ -47,7 +47,6 @@
   (() => {
     const wrap = $("#orbitViz"), cv = $("#orbitCanvas"), ctx = cv.getContext("2d");
     const hSep = $("#hSep"), hTca = $("#hTca"), hPc = $("#hPc"), hRisk = $("#hRisk"), hLog = $("#hLog");
-    const ACCENT = "#e0632a";
     const D = 7;                       // simulated seconds until the objects meet
     const wA = (2 * Math.PI) / 34;     // primary satellite angular speed
     const wB = -(2 * Math.PI) / 28;    // debris, travelling the other way (separation shrinks steadily to 0 at D)
@@ -189,11 +188,11 @@
         const dist = Math.hypot(pA.x - pB.x, pA.y - pB.y), km = (dist / s) * 1200;
         if (km < 450 && !hidden(pA) && !hidden(pB)) {
           const alpha = Math.min(1, (450 - km) / 300);
-          ctx.setLineDash([3, 4]); ctx.strokeStyle = `rgba(224,99,42,${0.85 * alpha})`; ctx.lineWidth = 1;
+          ctx.setLineDash([3, 4]); ctx.strokeStyle = `rgba(229,72,77,${0.85 * alpha})`; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke(); ctx.setLineDash([]);
           if (km < 150) { // pulsing warning ring around the meeting point
             const mx = (pA.x + pB.x) / 2, my = (pA.y + pB.y) / 2, pr = 14 + ((now / 25) % 18);
-            ctx.strokeStyle = `rgba(224,99,42,${0.6 * (1 - (pr - 14) / 18)})`; ctx.beginPath(); ctx.arc(mx, my, pr, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = `rgba(229,72,77,${0.6 * (1 - (pr - 14) / 18)})`; ctx.beginPath(); ctx.arc(mx, my, pr, 0, Math.PI * 2); ctx.stroke();
           }
         }
         if (!hidden(pA)) { trail(oA, aA, Math.sign(wA), "rgba(242,239,233,A)"); drawSat(pA, aA); tag(pA, "SAT-2291", 12, -10); }
@@ -217,13 +216,13 @@
         const fa = Math.max(0, 1 - age * 2.2), fr = 6 + age * 110;
         if (fa > 0) {
           const g = ctx.createRadialGradient(hit.x, hit.y, 0, hit.x, hit.y, fr);
-          g.addColorStop(0, `rgba(255,245,230,${fa})`); g.addColorStop(0.35, `rgba(224,99,42,${fa * 0.7})`); g.addColorStop(1, "rgba(224,99,42,0)");
+          g.addColorStop(0, `rgba(255,245,230,${fa})`); g.addColorStop(0.35, `rgba(229,72,77,${fa * 0.7})`); g.addColorStop(1, "rgba(229,72,77,0)");
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hit.x, hit.y, fr, 0, Math.PI * 2); ctx.fill();
         }
         const life = Math.max(0, 1 - age / 3.2);
         for (const d of debris) {
           d.x += d.vx * dt; d.y += d.vy * dt; d.vx *= 0.985; d.vy *= 0.985;
-          ctx.fillStyle = d.hot ? `rgba(238,154,98,${life})` : `rgba(210,204,195,${life})`;
+          ctx.fillStyle = d.hot ? `rgba(255,154,143,${life})` : `rgba(210,204,195,${life})`;
           ctx.fillRect(d.x, d.y, d.r, d.r);
         }
         if (age > 3.6) reset();
